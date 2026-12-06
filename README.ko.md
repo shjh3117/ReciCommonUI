@@ -98,7 +98,7 @@ Project Settings > Plugins > Reci Common UI에는 선택 설정 Navigation(Tab N
 
 ## 문서
 
-- **[GitHub Wiki (추천)](https://github.com/shjh3117/ReciCommonUI/wiki)**: 구현된 기능 전체 지도 + 각 기능과 실제 C++ 소스/테스트/데모 코드를 바로 연결한 위키(고정 사이드바).
+- **[공식 문서 사이트 (VitePress)](https://shjh3117.github.io/ReciCommonUI/)**: Getting Started · Core Concepts · Components Overview · Reference (사이드바·검색·다크모드 지원).
 - **[가이드](Docs/Guide.ko.md)**: 빈 C++ 프로젝트에서 시작해 Unreal Editor에서 menu screen을 단계별로 만듭니다.
 - **[SPEC.ko.md](Docs/SPEC.ko.md)**: 플러그인이 제공하는 클래스·속성·이벤트와 UI 조립 레시피(사람·AI 에이전트 공용).
 - **[DESIGN.md](Docs/DESIGN.md)**: 설계 원칙·화면 구조·입력 라우팅·컨트롤 동작 규칙.

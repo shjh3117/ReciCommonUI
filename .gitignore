@@ -26,3 +26,8 @@
 *.log
 *.dmp
 *.crash
+
+# Docs (VitePress)
+/Docs/node_modules/
+/Docs/.vitepress/cache/
+/Docs/.vitepress/dist/

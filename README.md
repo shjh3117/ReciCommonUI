@@ -99,7 +99,7 @@ game start in `/ReciCommonUI/Demo/DemoMap`; press Play. The demo assets are in `
 
 ## Docs
 
-- **[GitHub Wiki (Korean)](https://github.com/shjh3117/ReciCommonUI/wiki)**: feature-to-code overview connecting every implemented feature directly to its C++ sources, tests, and Demo assets.
+- **[Documentation Site (VitePress)](https://shjh3117.github.io/ReciCommonUI/)**: Getting Started, Core Concepts, Components Overview, and Reference with sidebar navigation and search.
 - **[Guide](Docs/Guide.md)**: build a menu screen step by step in the Unreal Editor from an empty C++ project.
 - **[SPEC.md](Docs/SPEC.md)**: what the plugin provides under the editor's names, and how to assemble UI with it (for people and AI agents).
 - **[DESIGN.md](Docs/DESIGN.md)** *(Korean)*: design principles, architecture, input routing, and control behavior rules.
