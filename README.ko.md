@@ -50,8 +50,7 @@ flowchart TB
 ## 요구 사항
 
 - Unreal Engine 5.8.
-- C++ 프로젝트. 플러그인은 source로 배포되어 에디터가 compile하므로 Visual Studio 2022와 workload **Game
-  development with C++**가 필요합니다.
+- C++ 프로젝트. 플러그인이 소스 코드로 배포되고 에디터가 직접 컴파일하므로, Visual Studio 2022와 **Game development with C++** 워크로드가 필요합니다.
 - CommonUI 플러그인(CommonInput module 포함)과 Enhanced Input 플러그인. Reci Common UI가 둘 다 켭니다.
 
 ## 설치
