@@ -160,16 +160,18 @@ event dispatcher로 의도만 알린다.
 | Layer | 부모 class | 맡는 것 | 하지 않는 것 |
 | --- | --- | --- | --- |
 | Composer | `CommonActivatableWidget`(Auto Activate) | map마다 하나. UI input mapping, `Stack`과 그 위의 `ModalStack`(Common Activatable Widget Stack), `Construct`에서 첫 Screen push, Screen의 `On…` dispatcher 연결, modal push, map 이동 | Screen 안의 layout과 list 조작 |
-| Screen | `CommonActivatableWidget` | 한 화면의 표시, 입력, 초기 focus. 다음 행동은 `On…` dispatcher로 요청한다. | Composer나 다른 Screen 참조, map 열기, modal push |
+| Screen | `ReciActivatableWidget` | 한 화면의 표시, 입력, 초기 focus. 다음 행동은 `On…` dispatcher로 요청한다. | Composer나 다른 Screen 참조, map 열기, modal push |
 | 공용 widget·data | button은 `ReciFocusStyleButtonBase`, 표시용은 `UserWidget`, data는 `Object` | list entry, button, hint와 그 item data | Screen 참조, `CommonActivatableWidget` 상속 |
 | ReciCommonUI | C++ | list, scrolling, carousel, focus, screen input, key hint의 공통 동작 | 게임 module 참조 |
 
 - level Blueprint는 `BeginPlay`에서 Composer를 만들어 viewport에 넣고 input mode를 정한다. Screen은
   Composer의 `Stack`이 activate하므로 Auto Activate를 끈다.
-- 초기 focus: CommonUI는 Screen이 active root에 들 때와 input method가 바뀔 때
-  Get Desired Focus Target을 묻는다. `Keep Focus Or Target`(self, 그 control)을 반환하면 Screen
-  안의 focus는 그대로 남는다. 시작 focus가 그 target과 다른 Screen은 `Construct`에서 시작 control에
-  focus를 준다(데모: target은 tab row, 시작은 Lists page의 첫 entry).
+- 초기 focus: Screen과 dialog는 `ReciActivatableWidget`을 상속하고 Class Defaults > Interaction >
+  **Desired Focus Widget**(예: `Reci List`나 button)으로 첫 focus를 정한다. CommonUI는 Screen이 active
+  root에 들 때와 input method가 바뀔 때 Get Desired Focus Target을 묻는데, `ReciActivatableWidget`은
+  Screen 안의 보이고 enabled인 control이 이미 focus를 쥐고 있으면 그 focus된 widget을 돌려주어 override
+  없이 focus를 그 자리에 둔다. 시작 focus가 그 target과 다른 Screen은 `Construct`에서 시작 control에
+  focus를 준다(데모: target은 tab row `Pages`, 시작은 Lists page의 첫 entry).
 - Screen 안의 부분(page 같은 `UserWidget`)도 dispatcher로 요청하고, Screen이 같은 이름의 자기
   dispatcher로 넘긴다. Composer는 결과를 Screen의 function으로 돌려준다.
 - Is Modal dialog는 Composer가 `ModalStack`에 push한다. CommonUI가 Is Modal widget을 따로 root로
@@ -537,13 +539,16 @@ core가 widget을 동작시키기 위해 그 widget을 알아야 한다면, 그 
   screen input도 없다.
 - **focus가 놓이는 곳** (screen이 activate되거나 위의 layer가 닫힐 때): 가장 leaf 쪽의 active
   activatable가 주는 Get Desired Focus Target. CommonUI는 input method가 바뀔 때마다(게임패드 뒤의
-  마우스 이동도 포함) 묻기도 하므로, 각 widget은 `Keep Focus Or Target`(self, authored target)을
-  반환한다. 이 함수는 그 widget의(nested activatable의 것이 아닌) 보이고 enabled인 control이 focus를
-  쥐고 있는 동안에는 None을 반환해 focus를 그대로 두고, 그 밖에는 authored target을 반환한다. Reci
-  list라면 그 target은 Get Hosted Focus Target이다. CommonUI는 None일 때 Desired Focus Widget에
-  focus하므로 Desired Focus Widget은 설정하지 않는다. focus를 설정하는 graph는 authored target을
-  쓴다. Auto Restore Focus가 켜져 있으면 CommonUI가 cache한 target이 먼저다. layer는 choice를
-  유지하고, retained screen은 Blueprint lifecycle을 유지한다.
+  마우스 이동도 포함) 묻기도 하므로, Screen과 dialog는 `UReciActivatableWidget`을 상속하고 Class Defaults >
+  Interaction > **Desired Focus Widget**(예: `Reci List`나 button)으로 첫 focus를 정한다(동적 target이
+  필요하면 `Get Desired Focus Target`을 override할 수도 있다). `UReciActivatableWidget`은 그 widget의
+  (nested activatable의 것이 아닌) 보이고 enabled인 control이 이미 focus를 쥐고 있는 동안에는 그 focus된
+  `UWidget`을 반환해 focus를 그 자리에 두고(이미 focus된 widget에 `SetFocus`를 부를 때 `UWidget::SetUserFocus`가
+  남기는 지연 focus 요청은 input method 변경 직후 취소해 같은 프레임의 click을 되돌리지 않는다; `UEditableTextBox`
+  안의 `SEditableText`처럼 별도 `UWidget`이 없는 복합 Slate child에 한해 None을 반환해 편집 상태를 깨지 않는다),
+  그 밖에는 `BP_GetDesiredFocusTarget` 또는 `Desired Focus Widget`을 반환한다. focus를 설정하는 graph는
+  authored target을 쓴다. Auto Restore Focus가 켜져 있으면 CommonUI가 cache한 target이 먼저다. layer는
+  choice를 유지하고, retained screen은 Blueprint lifecycle을 유지한다.
 - **모든 dialog 아래에서도 동작하는 key** (볼륨): persistent CommonUI binding(button의 Is Persistent
   Binding, 또는 `bIsPersistent`를 준 `RegisterUIActionBinding`). 이 binding은 activation을
   무시하지만, action bar에 표시되지 않는 한(`bDisplayInActionBar`: `FBindUIActionArgs`에서는 켜짐,
@@ -576,13 +581,6 @@ compiler가 검사하는 binding, validity query, 또는 `LogReciCommonUI`에 �
 ## Known deviations
 
 각 deviation은 고쳐야 하며, 고치면 이 목록에서 뺀다.
-
-**Focus (원칙 1)**
-- screen의 첫 focus를 CommonUI의 Desired Focus Widget으로 정할 수 없다. focus를 그대로 두려는 `Keep Focus Or Target`이
-  None을 반환하면 CommonUI가 Desired Focus Widget에 focus하므로, screen은 Desired Focus Widget을 비우고 Get Desired
-  Focus Target을 override해야 한다. 또 None일 때 focus를 그대로 두는 CommonUI 경로는 CommonUI가 임시 지원이라고
-  적은 것이다. 바꿀 방향: screen이 Desired Focus Widget(예: Reci List)으로 첫 focus를 정하고, input method가 바뀔 때
-  screen 안의 focus를 유지하는 일은 플러그인이 맡아 override 없이 동작하게 한다.
 
 **Public surface (원칙 15)**
 - coordinator의 pointer와 wheel routing(hit-path target, hover isolation, click을 취소하는 drag나

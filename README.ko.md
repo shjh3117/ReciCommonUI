@@ -45,9 +45,9 @@ split-screen이나 modular UI가 필요하면 Composer를 Lyra Starter Game의 P
 
 widget은 runtime module 두 개에 있습니다.
 
-- **ReciCommonUI**(core): Reci List와 layout host Reci Vertical Box, Reci Horizontal Box, Reci Tile Box, Reci
-  Scroll Box, Reci Focus Style Button Base, Reci Mapped Key Text, Reci Text Block, Reci Dropdown Base와 Reci Dropdown
-  Popup, 그리고 Reci UI Input Data class.
+- **ReciCommonUI**(core): Reci Activatable Widget, Reci List와 layout host Reci Vertical Box, Reci Horizontal Box,
+  Reci Tile Box, Reci Scroll Box, Reci Focus Style Button Base, Reci Mapped Key Text, Reci Text Block, Reci Dropdown
+  Base와 Reci Dropdown Popup, 그리고 Reci UI Input Data class.
 - **ReciCommonUIWidgets**(선택): Reci Carousel Scroll Box(looping carousel), Reci Advanced List, Reci Two Level
   List Base. 이 widget들은 core의 public API만 씁니다.
 

@@ -3,7 +3,6 @@
 #pragma once
 
 #include "Blueprint/UserWidget.h"
-#include "CommonActivatableWidget.h"
 #include "Framework/Application/IInputProcessor.h"
 #include "Framework/Commands/InputChord.h"
 #include "Input/ReciScreenInput.h"
@@ -12,6 +11,7 @@
 #include "Settings/ReciUIInputData.h"
 #include "UObject/GCObject.h"
 #include "UObject/StrongObjectPtr.h"
+#include "Widgets/ReciActivatableWidget.h"
 #include "ReciTestHarness.generated.h"
 
 class UInputMappingContext;
@@ -35,7 +35,7 @@ struct FReciTestCallLog
  * call and answers from the values a test sets.
  */
 UCLASS(Hidden, NotBlueprintable, Transient)
-class RECICOMMONUI_API UReciTestScreen : public UCommonActivatableWidget, public IReciScreenInput
+class RECICOMMONUI_API UReciTestScreen : public UReciActivatableWidget, public IReciScreenInput
 {
 	GENERATED_BODY()
 public:

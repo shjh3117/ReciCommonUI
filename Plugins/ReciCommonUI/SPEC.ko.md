@@ -34,7 +34,7 @@ agent를 위한 문서입니다. 규칙과 그 이유는 참고 문서 [DESIGN.m
 | Layer | 부모 class | 맡는 것 |
 | --- | --- | --- |
 | Composer | Common Activatable Widget, **Auto Activate** ✓ | map마다 하나입니다. UI Input Mapping Context를 추가합니다. `Stack`과 그 위의 `ModalStack`(둘 다 Common Activatable Widget Stack)을 가집니다. Construct에서 첫 Screen을 push합니다. Screen의 `On…` dispatcher를 연결합니다. modal을 push합니다. map을 바꿉니다. |
-| Screen | Common Activatable Widget, Auto Activate 꺼짐 | 한 화면의 layout, 입력, 초기 focus, Back입니다. 그 밖의 일은 `On…` dispatcher로 요청합니다. |
+| Screen | Reci Activatable Widget, Auto Activate 꺼짐 | 한 화면의 layout, 입력, 초기 focus, Back입니다. 그 밖의 일은 `On…` dispatcher로 요청합니다. |
 | 공용 widget·data | Reci Focus Style Button Base(button, entry), User Widget(표시), Object(item data) | entry, button, hint, item data입니다. Common Activatable Widget을 상속하지 않습니다. |
 | Reci Common UI | C++ | list, scrolling, focus, screen input, key hint입니다. |
 
@@ -49,6 +49,7 @@ agent를 위한 문서입니다. 규칙과 그 이유는 참고 문서 [DESIGN.m
 
 | Class | 용도 | 설정하거나 호출하는 member |
 | --- | --- | --- |
+| **Reci Activatable Widget** (`UReciActivatableWidget`) | Screen과 dialog의 base입니다. input method가 바뀔 때 화면 안의 유효한 focus를 override 없이 유지합니다. | Class Defaults > Interaction > Desired Focus Widget(예: Reci List나 button), Is Back Handler, Is Modal. |
 | **Reci List** (`UReciList`) | item마다 살아 있는 widget을 두는 list입니다. | Entry Widget Class(`ItemWidgetClass`), Selection Mode, Focus On Navigation, Selection Follows Navigation, Confirm On Item Click, Allow Pointer Hover, Focus On Pointer Hover, Show Driven Item Cursor, Looping Entries. Set Looping Entries(items가 있는 list는 presentation을 다시 만듭니다), Set List Items, Set Text List Items, Add/Insert/Remove Item, Clear List Items, Set Driven Item Index(Item Index, Give Focus), Get Driven Item Index, Get Hosted Focus Target, Get Hosted Entry Button, Set/Get Focused Item (Index), Set/Get Selected Item (Index), Confirm Focused Item. Event: On Item Selected, On Item Selection Changed, On Focused Item Changed, On Driven Item Changed, On Item Clicked, On Item Confirmed, On Navigation Input(Direction). |
 | **Reci Vertical Box**, **Reci Horizontal Box**, **Reci Tile Box** | list의 layout host이자 key handler입니다. | Item Spacing, Wrap Navigation. Horizontal: Fill Entries. Tile: Entry Size, Fixed Columns, Flow Orientation. |
 | **Reci Scroll Box** | layout box를 담는 viewport입니다. | Drag Trigger Distance, Wheel Scroll Amount, Navigate With Mouse Wheel, Scroll Motion, Inertia Deceleration. |
@@ -61,7 +62,7 @@ agent를 위한 문서입니다. 규칙과 그 이유는 참고 문서 [DESIGN.m
 | Interface **Reci Text List Item** | Set Text List Items와 dropdown의 entry입니다. | Event Set List Item Text. base class: Reci Text List Item Button Base(`ItemTextBlock` bind). |
 | Interface **Reci List Entry Emphasis** | 선택 사항이며 entry에 둡니다. | Event On Item Emphasis Changed(0–1, viewport가 drive). |
 | Interface **Reci Screen Input** (`IReciScreenInput`) | stock routing이 전달할 수 없는 screen key입니다. | Handle Reci Screen Action, Is Reci Screen Action Suspended, Handle Reci Screen Key, Is Capturing Reci Screen Keys. Library: Register Screen Input, Unregister Screen Input, Check Screen Reachability. |
-| Library | 보조 함수입니다. | Keep Focus Or Target(Screen, Target), Is Key Mapped To Action. |
+| Library | 보조 함수입니다. | Is Key Mapped To Action. |
 | **Reci Motion Subsystem** | player별 motion scale입니다. | Set Motion Scale, Get Motion Scale. |
 
 ### 선택 module (ReciCommonUIWidgets)
@@ -112,11 +113,13 @@ agent를 위한 문서입니다. 규칙과 그 이유는 참고 문서 [DESIGN.m
 
 ### 초기 focus
 
-- **Get Desired Focus Target override:** **Keep Focus Or Target**(Target = list > Get Hosted Focus Target, 또는
-  지정한 control)을 반환합니다.
-- **시작 focus:** Construct에서 Set List Items 다음에 **Set Driven Item Index**(0, Give Focus ✓)를 호출합니다.
-  Get Desired Focus Target만으로는 시작 시 focus가 잡히지 않습니다.
-- **Desired Focus Widget:** 설정하지 않습니다.
+- **부모 class:** Screen과 dialog는 **Reci Activatable Widget**을 상속합니다.
+- **Desired Focus Widget:** Class Defaults > Interaction > **Desired Focus Widget**을 첫 focus 대상(예: `Reci List`나
+  button)으로 설정합니다. `Get Desired Focus Target` override는 필요하지 않으며, input method가 바뀌어도 화면 안의
+  유효한 focus가 유지됩니다. 동적 target이 필요할 때만 `Get Desired Focus Target`을 override합니다.
+- **시작 focus:** 시작 focus가 `Desired Focus Widget`과 다르거나(데모: target은 tab row, 시작은 Lists page의 첫 entry)
+  `Construct`에서 바로 특정 entry에 focus를 주려면 Set List Items 다음에 **Set Driven Item Index**(0, Give Focus ✓)를
+  호출합니다.
 
 ### Back
 
@@ -128,7 +131,7 @@ agent를 위한 문서입니다. 규칙과 그 이유는 참고 문서 [DESIGN.m
 
 ### Modal dialog
 
-- **Dialog:** **Is Modal** ✓, Is Back Handler ✓인 Common Activatable Widget입니다.
+- **Dialog:** **Is Modal** ✓, Is Back Handler ✓이고 첫 action을 **Desired Focus Widget**으로 지정한 Reci Activatable Widget입니다.
 - **요청:** Screen이 `On…Requested` dispatcher를 부릅니다. Composer가 dialog를 `ModalStack`에 push하고,
   dialog의 닫힘 dispatcher(데모에서는 `On Closed`)를 연결하고, 결과를 Screen function으로 돌려줍니다.
 - **아래 Screen:** dialog가 열린 동안 Screen은 입력을 받지 않고, 그 hint는 key를 보이지 않습니다.
@@ -157,9 +160,6 @@ agent를 위한 문서입니다. 규칙과 그 이유는 참고 문서 [DESIGN.m
   - Hide When Unmapped를 끄지 않습니다.
   - button의 key를 Hint Input Action과 screen branch로 만들지 않습니다. Triggering Enhanced Input Action을
     씁니다.
-- **Focus:** Screen과 dialog에서는 Class Defaults > Interaction > **Desired Focus Widget**을 비워 둡니다. Keep Focus
-  Or Target은 focus를 그대로 두려고 None을 반환하는데, CommonUI는 None이면 Desired Focus Widget에 focus합니다.
-  Desired Focus Widget을 쓸 수 있도록 바꿀 예정입니다([DESIGN.md, Known deviations](DESIGN.md#known-deviations)).
 - **긴 list:** Reci List는 모든 entry를 살려 둡니다. 긴 list는 entry 안에 control이 없는 List View를 씁니다.
 
 ## 확인

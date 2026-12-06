@@ -33,7 +33,7 @@ Build every UI in four layers. References point down only; a lower layer asks up
 | Layer | Parent class | Owns |
 | --- | --- | --- |
 | Composer | Common Activatable Widget, **Auto Activate** ✓ | One per map. Adds the UI Input Mapping Context. Holds `Stack` (and `ModalStack` above it), both Common Activatable Widget Stack. Pushes the first Screen in Construct. Binds the Screen's `On…` dispatchers. Pushes modals. Changes maps. |
-| Screen | Common Activatable Widget, Auto Activate off | One screen: layout, input, initial focus, Back. Asks for anything else through `On…` dispatchers. |
+| Screen | Reci Activatable Widget, Auto Activate off | One screen: layout, input, initial focus, Back. Asks for anything else through `On…` dispatchers. |
 | Shared widgets and data | Reci Focus Style Button Base (buttons, entries), User Widget (display), Object (item data) | Entries, buttons, hints, item data. Never Common Activatable Widget. |
 | Reci Common UI | C++ | Lists, scrolling, focus, screen input, key hints. |
 
@@ -48,6 +48,7 @@ Build every UI in four layers. References point down only; a lower layer asks up
 
 | Class | Use | Members you set or call |
 | --- | --- | --- |
+| **Reci Activatable Widget** (`UReciActivatableWidget`) | The base of screens and dialogs. Keeps valid focus inside the screen when the input method changes, with no override. | Class Defaults > Interaction > Desired Focus Widget (e.g. a Reci List or button), Is Back Handler, Is Modal. |
 | **Reci List** (`UReciList`) | A list with one live widget per item. | Entry Widget Class (`ItemWidgetClass`), Selection Mode, Focus On Navigation, Selection Follows Navigation, Confirm On Item Click, Allow Pointer Hover, Focus On Pointer Hover, Show Driven Item Cursor, Looping Entries. Set Looping Entries (rebuilds the presentations of a list that has items), Set List Items, Set Text List Items, Add/Insert/Remove Item, Clear List Items, Set Driven Item Index (Item Index, Give Focus), Get Driven Item Index, Get Hosted Focus Target, Get Hosted Entry Button, Set/Get Focused Item (Index), Set/Get Selected Item (Index), Confirm Focused Item. Events: On Item Selected, On Item Selection Changed, On Focused Item Changed, On Driven Item Changed, On Item Clicked, On Item Confirmed, On Navigation Input (Direction). |
 | **Reci Vertical Box**, **Reci Horizontal Box**, **Reci Tile Box** | The list's layout host and key handler. | Item Spacing, Wrap Navigation. Horizontal: Fill Entries. Tile: Entry Size, Fixed Columns, Flow Orientation. |
 | **Reci Scroll Box** | A viewport for a layout box. | Drag Trigger Distance, Wheel Scroll Amount, Navigate With Mouse Wheel, Scroll Motion, Inertia Deceleration. |
@@ -60,7 +61,7 @@ Build every UI in four layers. References point down only; a lower layer asks up
 | Interface **Reci Text List Item** | Entries of Set Text List Items and of dropdowns. | Event Set List Item Text. Base class: Reci Text List Item Button Base (binds `ItemTextBlock`). |
 | Interface **Reci List Entry Emphasis** | Optional, on entries. | Event On Item Emphasis Changed (0–1, driven by a viewport). |
 | Interface **Reci Screen Input** (`IReciScreenInput`) | Screen keys that stock routing cannot deliver. | Handle Reci Screen Action, Is Reci Screen Action Suspended, Handle Reci Screen Key, Is Capturing Reci Screen Keys. Library: Register Screen Input, Unregister Screen Input, Check Screen Reachability. |
-| Library | Helpers. | Keep Focus Or Target (Screen, Target), Is Key Mapped To Action. |
+| Library | Helpers. | Is Key Mapped To Action. |
 | **Reci Motion Subsystem** | Per-player motion scale. | Set Motion Scale, Get Motion Scale. |
 
 ### Optional module (ReciCommonUIWidgets)
@@ -109,11 +110,13 @@ Build every UI in four layers. References point down only; a lower layer asks up
 
 ### Initial focus
 
-- **Override Get Desired Focus Target** to return **Keep Focus Or Target** (Target = list > Get Hosted Focus
-  Target, or the authored control).
-- **Start focus:** in Construct, after Set List Items, call **Set Driven Item Index** (0, Give Focus ✓). Get
-  Desired Focus Target alone does not focus at start.
-- **Desired Focus Widget:** leave it unset.
+- **Parent class:** derive Screens and dialogs from **Reci Activatable Widget**.
+- **Desired Focus Widget:** set Class Defaults > Interaction > **Desired Focus Widget** to the first focus target
+  (for example a `Reci List` or button). No `Get Desired Focus Target` override is needed; valid focus inside the
+  screen stays put across input-method changes. Override `Get Desired Focus Target` only when the target is dynamic.
+- **Start focus:** when the opening focus differs from `Desired Focus Widget` (in the demo, the target is the tab row
+  while the opening focus is the first entry of the Lists page), or to focus a specific entry during `Construct`, call
+  **Set Driven Item Index** (0, Give Focus ✓) after Set List Items.
 
 ### Back
 
@@ -125,7 +128,7 @@ Build every UI in four layers. References point down only; a lower layer asks up
 
 ### Modal dialog
 
-- **Dialog:** a Common Activatable Widget with **Is Modal** ✓ and Is Back Handler ✓.
+- **Dialog:** a Reci Activatable Widget with **Is Modal** ✓, Is Back Handler ✓ and **Desired Focus Widget** set to its first action.
 - **Request:** the Screen raises an `On…Requested` dispatcher. The Composer pushes the dialog onto `ModalStack`,
   binds the dialog's close dispatcher (`On Closed` in the demo), and passes the result back through a Screen
   function.
@@ -152,9 +155,6 @@ Use this, for example, for a key that drives a list while focus is elsewhere, or
   - Do not write key names in text. Every key comes from an input action through Reci Mapped Key Text.
   - Do not turn off Hide When Unmapped.
   - Do not build a button's key from Hint Input Action plus a screen branch. Use Triggering Enhanced Input Action.
-- **Focus:** on Screens and dialogs, leave Class Defaults > Interaction > **Desired Focus Widget** empty. Keep Focus Or
-  Target returns None to keep focus where it is, and CommonUI then focuses Desired Focus Widget instead. This is to
-  change so that Desired Focus Widget can be used ([DESIGN.md, Known deviations](DESIGN.md#known-deviations)).
 - **Long lists:** Reci List keeps every entry alive. For long lists use a List View without controls inside entries.
 
 ## Verify

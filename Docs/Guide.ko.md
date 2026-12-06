@@ -395,7 +395,7 @@ Keys는 그 action들의 key를 지금 장치에 맞춰 보입니다. 터치에�
 
 ### 5.1 WBP_MenuScreen
 
-`Content/UI/Screens`에서 parent가 **Common Activatable Widget**(`CommonActivatableWidget`로 검색)인 Widget
+`Content/UI/Screens`에서 parent가 **Reci Activatable Widget**(`ReciActivatableWidget`로 검색)인 Widget
 Blueprint를 만들고 이름을 `WBP_MenuScreen`으로 합니다.
 
 Class Defaults: Back > **Is Back Handler** ✓. Activation > **Auto Activate**는 꺼진 채로 둡니다. screen은
@@ -513,17 +513,11 @@ Up과 Down은 잇지 않습니다. list가 직접 focus를 옮깁니다.
 
 ### 5.6 Focus target
 
-My Blueprint > Functions > **Override** > **Get Desired Focus Target**:
+Class Defaults > Interaction > **Desired Focus Widget** = `Items`.
 
-Get Desired Focus Target → Return Node [Return Value = Keep Focus Or Target (Target = Items > Get Hosted Focus
-Target)]
-
-CommonUI는 screen이 active가 될 때와 입력 장치가 바뀔 때 이것을 묻습니다. Keep Focus Or Target은 이 screen의
-control이 focus를 쥐고 있는 동안에는 focus를 그대로 두고, 그 밖에는 list의 현재 entry를 줍니다.
-
-![Get Desired Focus Target](Images/Guide/screen-focus-target.png)
-
-*Get Desired Focus Target이 Keep Focus Or Target을 반환하고, Target은 Items > Get Hosted Focus Target에서 옵니다.*
+CommonUI는 screen이 active가 될 때와 입력 장치가 바뀔 때 focus target을 묻습니다. `Reci Activatable Widget`은
+이 screen의 control이 이미 focus를 쥐고 있는 동안에는 그 focus를 그대로 두고, 그 밖에는 `Desired Focus Widget`인
+`Items`(list의 현재 entry)로 focus를 보냅니다. `Get Desired Focus Target`을 override할 필요가 없습니다.
 
 ### 5.7 Back
 

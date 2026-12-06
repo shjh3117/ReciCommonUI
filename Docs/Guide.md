@@ -390,8 +390,8 @@ space, so nothing above it moves.
 
 ### 5.1 WBP_MenuScreen
 
-In `Content/UI/Screens`, create a Widget Blueprint with parent **Common Activatable Widget** (search
-`CommonActivatableWidget`) and name it `WBP_MenuScreen`.
+In `Content/UI/Screens`, create a Widget Blueprint with parent **Reci Activatable Widget** (search
+`ReciActivatableWidget`) and name it `WBP_MenuScreen`.
 
 Class Defaults: Back > **Is Back Handler** ✓. Leave Activation > **Auto Activate** off: the Composer's Stack activates
 the screen.
@@ -508,17 +508,11 @@ Leave Up and Down unconnected: the list moves focus itself.
 
 ### 5.6 Focus target
 
-My Blueprint > Functions > **Override** > **Get Desired Focus Target**:
+Class Defaults > Interaction > **Desired Focus Widget** = `Items`.
 
-Get Desired Focus Target → Return Node [Return Value = Keep Focus Or Target (Target = Items > Get Hosted Focus
-Target)]
-
-CommonUI asks this when the screen becomes active and when the input device changes. Keep Focus Or Target keeps
-focus where it is while a control of this screen holds it, and otherwise gives the list's current entry.
-
-![Get Desired Focus Target](Images/Guide/screen-focus-target.png)
-
-*Get Desired Focus Target returns Keep Focus Or Target, with Target from Items > Get Hosted Focus Target.*
+CommonUI asks for the focus target when the screen becomes active and when the input device changes. `Reci Activatable
+Widget` keeps focus where it is while a control of this screen already holds it, and otherwise focuses `Desired Focus
+Widget` (`Items`, which forwards to its current entry). No `Get Desired Focus Target` override is needed.
 
 ### 5.7 Back
 

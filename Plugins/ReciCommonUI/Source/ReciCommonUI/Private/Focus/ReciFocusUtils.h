@@ -6,6 +6,7 @@
 
 class SWidget;
 class UCommonActivatableWidget;
+class UWidget;
 
 namespace UE::ReciCommonUI::Private
 {
@@ -15,4 +16,11 @@ namespace UE::ReciCommonUI::Private
 	 * not count), and visible and enabled with every widget from it up to Screen's.
 	 */
 	bool HoldsKeepableFocus(const UCommonActivatableWidget& Screen, const TSharedPtr<SWidget>& Focused);
+
+	/**
+	 * The UWidget inside Screen whose cached Slate widget is Focused, found by walking up enclosing UUserWidget trees
+	 * (including through Named Slots) up to Screen. Null when Focused is a private Slate child of a composite UWidget
+	 * (such as SEditableText inside UEditableTextBox) that has no UWidget of its own.
+	 */
+	UWidget* FindFocusedWidget(const UCommonActivatableWidget& Screen, const TSharedPtr<SWidget>& Focused);
 }

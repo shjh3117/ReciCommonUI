@@ -44,9 +44,9 @@ This repository contains the plugin (`Plugins/ReciCommonUI`) and a demo project.
 
 Widgets, in two runtime modules:
 
-- **ReciCommonUI** (core): Reci List with the Reci Vertical Box, Reci Horizontal Box and Reci Tile Box layout hosts,
-  Reci Scroll Box, Reci Focus Style Button Base, Reci Mapped Key Text, Reci Text Block, Reci Dropdown Base and Reci
-  Dropdown Popup, and the Reci UI Input Data class.
+- **ReciCommonUI** (core): Reci Activatable Widget, Reci List with the Reci Vertical Box, Reci Horizontal Box and
+  Reci Tile Box layout hosts, Reci Scroll Box, Reci Focus Style Button Base, Reci Mapped Key Text, Reci Text Block,
+  Reci Dropdown Base and Reci Dropdown Popup, and the Reci UI Input Data class.
 - **ReciCommonUIWidgets** (optional): Reci Carousel Scroll Box (looping carousel), Reci Advanced List and Reci Two
   Level List Base. These widgets use only the core's public API.
 
