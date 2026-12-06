@@ -76,8 +76,8 @@ Reci Common UI는 게임 메뉴 제작에 필요한 핵심 컴포넌트(`ReciCom
     <div class="reci-card-desc">아이템마다 일반(Normal)·강조(Main) 두 가지 위젯 디자인을 전환하는 리스트</div>
   </a>
   <a class="reci-card" href="./two-level-list">
-    <div class="reci-card-title"><span>ReciTwoLevelList</span><span class="reci-card-badge">Widgets</span></div>
-    <div class="reci-card-desc">부모 축(카테고리)과 직교하는 자식 축(옵션/캐러셀)을 통합하는 2단계 리스트</div>
+    <div class="reci-card-title"><span>ReciTwoLevelListBase</span><span class="reci-card-badge">Widgets</span></div>
+    <div class="reci-card-desc">부모 리스트와 각 행의 자식 리스트를 통합하는 Two-Level 리스트</div>
   </a>
 </div>
 

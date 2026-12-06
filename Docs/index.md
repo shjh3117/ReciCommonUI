@@ -28,7 +28,7 @@ Unreal Engine의 기본 CommonUI와 Enhanced Input 위에 바로 얹어 쓸 수 
 ### Extended Presentation Widgets <span class="reci-code-tip" tabindex="0" aria-label="C++ classes" data-code="UReciCarouselScrollBox · UReciAdvancedList&#10;UReciTwoLevelListBase · UReciTwoLevelItemBase&#10;IReciTwoLevelEntry · IReciListEntryEmphasis"></span>
 
 - Core Public API와 확장 포인트만으로 구현된 프레젠테이션 위젯 모듈입니다.
-- 루핑 캐러셀, 이중 프레젠테이션 리스트, 직교 2단계 리스트를 제공합니다.
+- [Reci Carousel Scroll Box](./components/carousel), [Reci Advanced List](./components/advanced-list), [Reci Two Level List Base](./components/two-level-list)를 제공합니다.
 
 ---
 
