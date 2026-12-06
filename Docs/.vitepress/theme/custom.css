@@ -68,3 +68,109 @@
   line-height: 1.5;
   color: var(--vp-c-text-2);
 }
+
+/* Clean feature table + hover code tooltip (no clipping) */
+.reci-feature-table {
+  display: grid;
+  grid-template-columns: minmax(210px, 260px) 1fr;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  margin: 16px 0 24px;
+  background: var(--vp-c-bg);
+}
+
+.reci-feature-head {
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--vp-c-text-2);
+  background: var(--vp-c-bg-soft);
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.reci-feature-head:first-child {
+  border-top-left-radius: 9px;
+}
+
+.reci-feature-head:nth-child(2) {
+  border-top-right-radius: 9px;
+}
+
+.reci-feature-cell {
+  padding: 14px 16px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--vp-c-text-1);
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.reci-feature-table > .reci-feature-cell:nth-last-child(-n+2) {
+  border-bottom: none;
+}
+
+.reci-tip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+  cursor: help;
+  border-bottom: 1px dashed var(--vp-c-text-3);
+  padding-bottom: 1px;
+}
+
+.reci-tip-icon {
+  font-family: var(--vp-font-family-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  padding: 1px 5px;
+  border-radius: 5px;
+  line-height: 1.4;
+}
+
+.reci-tip-popup {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 10px);
+  z-index: 30;
+  width: max-content;
+  max-width: min(460px, 80vw);
+  padding: 10px 13px;
+  border-radius: 8px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-elv);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+  font-family: var(--vp-font-family-mono);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--vp-c-text-1);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+  pointer-events: none;
+}
+
+.reci-tip:hover .reci-tip-popup,
+.reci-tip:focus-visible .reci-tip-popup {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+@media (max-width: 640px) {
+  .reci-feature-table {
+    grid-template-columns: 1fr;
+  }
+  .reci-feature-head {
+    display: none;
+  }
+  .reci-feature-cell:nth-child(odd) {
+    padding-bottom: 4px;
+    border-bottom: none;
+  }
+}
