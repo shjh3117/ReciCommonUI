@@ -13,14 +13,16 @@ Unreal Engine의 기본 CommonUI와 Enhanced Input 위에 바로 얹어 쓸 수 
 
 ## Main Features
 
-| Feature | Description |
+실제 C++ 코드 모듈과 서브시스템 경계 기준으로 다음 기능을 제공합니다.
+
+| Area | Description |
 | --- | --- |
-| **Input Layer** | 포커스된 위젯 앞에서 팝업·스크린 단축키·키 캡처·포커스 컨트롤 순으로 입력 목적지를 결정합니다. |
-| **Unified Navigation** | 플레이어별 Enhanced Input 매핑이 방향 이동·Accept·Back에 적용되며, 아날로그 스틱 주축 제한을 지원합니다. |
-| **Focus Preservation** | 입력 장치가 바뀌어도 현재 화면 안의 유효한 포커스를 별도 오버라이드 없이 유지합니다. |
-| **Dynamic Key Hints** | 현재 장치에 맞는 키·글리프만 표시하고, 앞선 핸들러가 선점한 키와 터치 환경의 힌트를 자동 처리합니다. |
-| **Persistent Lists & Motion** | 엔트리가 유지되는 리스트와 프레임 레이트 독립 스크롤·모션 스케일을 제공합니다. |
-| **Optional Presentation Widgets** | 루핑 캐러셀, 이중 프레젠테이션 리스트, 직교 2단계 리스트를 선택 모듈로 제공합니다. |
+| **Input Layer** (`Interaction/` · `Input/`) | 온디맨드 입력 전처리기가 팝업 · 스크린 키 캡처 · 스크린 액션(`IReciScreenInput`) · 포커스된 Reci 컨트롤 순으로 단일 목적지를 결정합니다. |
+| **Enhanced Input Navigation** (`Navigation/` · `Settings/`) | 플레이어별 `ReciUIInputData` 매핑을 Slate 내비게이션에 적용하고, 아날로그 스틱 주축 제한(`Stick Dominant Axis`)과 `Tab Navigation`을 지원합니다. |
+| **Focus Preservation** (`Focus/` · `ReciActivatableWidget`) | 입력 장치가 바뀌어도 오버라이드 없이 현재 화면 안의 유효한 포커스를 유지하고, 지연 포커스 요청과 복합 텍스트 편집 상태를 보호합니다. |
+| **Widgets & Key Hints** (`Widgets/`) | 엔트리를 재활용하지 않는 `ReciList` · 레이아웃 호스트 3종 · `ReciScrollBox` · `ReciDropdown` · 포커스 스타일 버튼 · 선점 키를 자동 제외하는 동적 키 힌트(`ReciMappedKeyText`)를 제공합니다. |
+| **Frame-Independent Motion** (`Motion/`) | 프레임 레이트와 무관한 스크롤 보간·관성 glide와 플레이어별 `Motion Scale` 서브시스템을 제공합니다. |
+| **Optional Presentation Widgets** (`ReciCommonUIWidgets/`) | Core Public API만 사용해 구현된 루핑 캐러셀(`ReciCarouselScrollBox`), 이중 프레젠테이션(`ReciAdvancedList`), 직교 2단계 리스트(`ReciTwoLevelList`)를 선택 모듈로 제공합니다. |
 
 ---
 
