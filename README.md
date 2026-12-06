@@ -6,7 +6,7 @@ English · [한국어](README.ko.md)
 
 Reci Common UI is an Unreal Engine plugin built on CommonUI that unifies input and sets out a structure for building game menus.
 
-CommonUI's default input path offers no screen-level key handling ahead of focus, and cannot reflect Enhanced Input mappings in UI directional navigation. Reci Common UI puts an **input coordination layer** in front of the default path to fill these gaps, and provides components that run on top of it, handling input flow such as Back that closes an open popup first, screen focus that survives input device changes, stick input that counts only the dominant axis, and key hints that leave out keys already taken.
+CommonUI's default input path offers no screen-level key handling ahead of focus, and cannot reflect Enhanced Input mappings in UI directional navigation. Reci Common UI puts an **input coordination layer** in front of the default path to fill these gaps, and provides components that run on top of it, handling input flow such as Back that closes an open popup first, screen focus that survives input device changes, and key hints that leave out keys already taken.
 
 ```mermaid
 %%{init: {'theme': 'neutral', 'flowchart': {'useMaxWidth': false}}}%%
