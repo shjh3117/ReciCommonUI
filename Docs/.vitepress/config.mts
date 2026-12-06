@@ -15,7 +15,7 @@ export default withMermaid({
     siteTitle: 'Reci Common UI',
 
     nav: [
-      { text: 'Getting Started', link: '/getting-started/overview', activeMatch: '/getting-started/' },
+      { text: 'Getting Started', link: '/', activeMatch: '^(/|/getting-started/|/Guide\\.ko)' },
       { text: 'Concepts', link: '/concepts/architecture', activeMatch: '/concepts/' },
       { text: 'Components', link: '/components/overview', activeMatch: '/components/' },
       { text: 'Reference', link: '/SPEC.ko', activeMatch: '/(SPEC|DESIGN|Operations)' }
@@ -26,7 +26,7 @@ export default withMermaid({
         text: 'Getting Started',
         collapsed: false,
         items: [
-          { text: 'Overview', link: '/getting-started/overview' },
+          { text: 'Overview', link: '/' },
           { text: 'Installation', link: '/getting-started/installation' },
           { text: 'Quickstart (가이드)', link: '/Guide.ko' }
         ]
