@@ -10,12 +10,12 @@ At its centre is an input layer that decides again where the input inside a scre
 - **Input layer**: in CommonUI, input inside a screen goes only to the one focused widget. Reci puts an input layer in
   front of it so that a Screen can decide again where that input goes. Keys that drive a list while focus is elsewhere,
   input handled at the moment a key goes down, and key capture in a key-binding screen all work through this layer
-  ([SPEC.md](Plugins/ReciCommonUI/SPEC.md#screen-keys-only-when-stock-routing-cannot-do-it)).
+  ([SPEC.md](Docs/Reference/SPEC.md#screen-keys-only-when-stock-routing-cannot-do-it)).
 - **Unified input**: keyboard, gamepad, mouse and touch follow the same hover, focus, selection and confirmation
   rules. Navigation follows Enhanced Input mappings, and key hints show the keys of the device in use.
 - **Composer → Screen structure**: one Composer per map owns the Stack and the UI input mapping; each Screen owns only
   its own display, input and initial focus. References point down only, and requests go up through dispatchers. The
-  demo is built this way ([SPEC.md](Plugins/ReciCommonUI/SPEC.md#structure)).
+  demo is built this way ([SPEC.md](Docs/Reference/SPEC.md#structure)).
 - **Focusable list entries**: CommonUI's ListView-based lists recycle entry widgets, so buttons, sliders and dropdowns inside
   an entry cannot take focus. Reci lists keep a live widget for every item, and keep focus when the list is refilled.
 - **Demo styles**: text, border and button styles and widgets come with the demo as a starting point. Their theme,
@@ -79,7 +79,7 @@ the modules.
 - A C++ module that uses the widgets depends on `ReciCommonUIWidgets`. Blueprints need nothing.
 
 Project Settings > Plugins > Reci Common UI holds the optional Navigation (Tab Navigation, Stick Dominant Axis) and Motion
-settings. [DESIGN.md](Plugins/ReciCommonUI/DESIGN.md) (reference) explains each setting.
+settings. [DESIGN.md](Docs/Architecture/DESIGN.md) (reference) explains each setting.
 
 ## Demo
 
@@ -99,12 +99,14 @@ game start in `/ReciCommonUI/Demo/DemoMap`; press Play. The demo assets are in `
 
 ## Docs
 
-- [Guide](Docs/Guide.md): starting from an empty C++ project, build a menu screen step by step in the Unreal Editor:
-  input, item data, widgets, a Screen with a Reci List, its Composer and map, then a check in Play In Editor.
-- [SPEC.md](Plugins/ReciCommonUI/SPEC.md): what the plugin provides, under the editor's names, and how to assemble UI
-  with it. Written for people and AI agents.
-- [DESIGN.md](Plugins/ReciCommonUI/DESIGN.md) (Korean, reference): the design rules behind the plugin and their reasons,
-  for changing the plugin itself.
+All documentation lives under [Docs/](Docs/README.md), organized by Diátaxis (Tutorials, Reference, Architecture, Operations):
+
+- **[Docs Hub](Docs/README.md)**: complete documentation map and recommended reading paths.
+- **[Guide](Docs/Guide.md)** *(Tutorial)*: build a menu screen step by step in the Unreal Editor from an empty C++ project.
+- **[SPEC.md](Docs/Reference/SPEC.md)** *(Reference)*: what the plugin provides under the editor's names, and how to assemble UI with it (for people and AI agents).
+- **[DESIGN.md](Docs/Architecture/DESIGN.md)** *(Architecture, Korean)*: design rules, ownership, and architecture hub ([Input Routing](Docs/Architecture/InputRouting.md) · [Controls](Docs/Architecture/Controls.md) · [Extending](Docs/Architecture/Extending.md)).
+- **[Testing](Docs/Operations/Testing.md) · [Troubleshooting](Docs/Operations/Troubleshooting.md)** *(Operations, Korean)*: build & 102 automated tests, manual QA matrix, diagnostics and migration.
+- **[CHANGELOG.md](CHANGELOG.md)**: version history.
 
 ## License
 

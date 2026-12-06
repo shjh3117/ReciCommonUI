@@ -10,12 +10,12 @@ Reci Common UI는 CommonUI를 기반으로 입력을 통합하고 게임 메뉴 
 - **입력 레이어**: CommonUI에서 화면 안의 입력은 focus된 widget 하나로만 갑니다. Reci는 그 앞에 입력 레이어를 두어
   Screen이 입력을 받을 곳을 다시 정할 수 있게 합니다. focus가 다른 곳에 있어도 list를 움직이는 key, key를 누른
   순간에 처리해야 하는 입력, key 설정 화면의 key capture가 이 레이어로 동작합니다
-  ([SPEC.ko.md](Plugins/ReciCommonUI/SPEC.ko.md#screen-key-stock-routing으로-안-될-때만)).
+  ([SPEC.ko.md](Docs/Reference/SPEC.ko.md#screen-key-stock-routing으로-안-될-때만)).
 - **입력 통합**: 키보드, 게임패드, 마우스, 터치가 같은 hover, focus, selection, confirmation 규칙으로 동작합니다.
   navigation은 Enhanced Input mapping을 따르고, key hint는 지금 쓰는 장치의 key를 보여 줍니다.
 - **Composer → Screen 구조**: map마다 Composer 하나가 Stack과 UI input mapping을 맡고, Screen은 자기 화면의 표시,
   입력, 초기 focus만 맡습니다. 참조는 아래로만 향하고, 위로는 dispatcher로 요청합니다. 데모가 이 구조로 만들어져
-  있습니다([SPEC.ko.md](Plugins/ReciCommonUI/SPEC.ko.md#구조)).
+  있습니다([SPEC.ko.md](Docs/Reference/SPEC.ko.md#구조)).
 - **focus를 받는 list entry**: CommonUI의 ListView 기반 list는 entry widget을 재활용하므로 entry 안의 버튼, slider,
   dropdown이 focus를 받지 못합니다. Reci list는 item마다 살아 있는 widget을 두어 entry 안의 control도 focus를 받게 하고, list를 다시 채워도
   focus를 잃지 않습니다.
@@ -80,7 +80,7 @@ widget은 runtime module 두 개에 있습니다.
 - widget을 쓰는 C++ module은 `ReciCommonUIWidgets`에 의존해야 합니다. Blueprint는 아무것도 필요 없습니다.
 
 Project Settings > Plugins > Reci Common UI에는 선택 설정 Navigation(Tab Navigation, Stick Dominant Axis)과 Motion이
-있습니다. 각 설정은 참고 문서 [DESIGN.md](Plugins/ReciCommonUI/DESIGN.md)에 설명되어 있습니다.
+있습니다. 각 설정은 참고 문서 [DESIGN.md](Docs/Architecture/DESIGN.md)에 설명되어 있습니다.
 
 ## 데모
 
@@ -98,12 +98,14 @@ Project Settings > Plugins > Reci Common UI에는 선택 설정 Navigation(Tab N
 
 ## 문서
 
-- [가이드](Docs/Guide.ko.md): 빈 C++ 프로젝트에서 시작해 Unreal Editor에서 menu screen을 단계별로 만듭니다. input,
-  item data, widget, Reci List를 가진 Screen, 그 Composer와 map을 만들고 Play In Editor에서 확인합니다.
-- [SPEC.ko.md](Plugins/ReciCommonUI/SPEC.ko.md): 플러그인이 제공하는 것을 에디터의 이름 그대로 적고, 그것으로
-  UI를 조립하는 방법을 설명합니다. 사람과 AI agent를 위한 문서입니다.
-- [DESIGN.md](Plugins/ReciCommonUI/DESIGN.md)(참고): 플러그인의 설계 규칙과 그 이유. 플러그인 자체를 고칠 때
-  봅니다.
+모든 문서는 [Docs/](Docs/README.md) 한 곳에 Diátaxis 4분면(튜토리얼 · 레퍼런스 · 설계 · 운영) 구조로 정리되어 있습니다.
+
+- **[문서 허브](Docs/README.md)**: 전체 문서 지도와 상황별 읽기 순서.
+- **[가이드](Docs/Guide.ko.md)** *(Tutorial)*: 빈 C++ 프로젝트에서 시작해 Unreal Editor에서 menu screen을 단계별로 만듭니다.
+- **[SPEC.ko.md](Docs/Reference/SPEC.ko.md)** *(Reference)*: 플러그인이 제공하는 클래스·속성·이벤트와 UI 조립 레시피(사람·AI 에이전트 공용).
+- **[DESIGN.md](Docs/Architecture/DESIGN.md)** *(Architecture)*: 설계 원칙·소유권·4계층 구조 허브 ([입력 라우팅](Docs/Architecture/InputRouting.md) · [컨트롤 동작](Docs/Architecture/Controls.md) · [확장·보고](Docs/Architecture/Extending.md)).
+- **[테스트](Docs/Operations/Testing.md) · [트러블슈팅](Docs/Operations/Troubleshooting.md)** *(Operations)*: 빌드, 102개 자동화 테스트, 수동 QA 매트릭스, `LogReciCommonUI` 진단표.
+- **[CHANGELOG.md](CHANGELOG.md)**: 버전별 변경 이력.
 
 ## License
 

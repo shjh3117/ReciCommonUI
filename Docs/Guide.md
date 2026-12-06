@@ -12,7 +12,7 @@ entries, each with a label and a value:
 - Key hints show the keys of the device in use, and hide on touch.
 - Keyboard, gamepad, mouse and touch all work.
 
-The assets follow the structure in [DESIGN.md, 화면 구조](../Plugins/ReciCommonUI/DESIGN.md#화면-구조):
+The assets follow the structure in [DESIGN.md, 화면 구조](Architecture/DESIGN.md#화면-구조):
 Composer → Screen → shared widgets and data → Reci Common UI. References point down only.
 
 | Layer | What you make |
