@@ -13,8 +13,6 @@ Unreal Engine의 기본 CommonUI와 Enhanced Input 위에 바로 얹어 쓸 수 
 
 ## Main Features
 
-실제 C++ 코드 모듈과 서브시스템 경계 기준으로 다음 기능을 제공합니다.
-
 | Area | Description |
 | --- | --- |
 | **Input Layer** (`Interaction/` · `Input/`) | 온디맨드 입력 전처리기가 팝업 · 스크린 키 캡처 · 스크린 액션(`IReciScreenInput`) · 포커스된 Reci 컨트롤 순으로 단일 목적지를 결정합니다. |
