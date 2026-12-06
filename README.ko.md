@@ -93,7 +93,7 @@ Project Settings > Plugins > Reci Common UI에는 선택 설정 Navigation(Tab N
 
 ## 문서
 
-- **[위키](https://github.com/shjh3117/ReciCommonUI/wiki/Home-ko)**: [Home](https://github.com/shjh3117/ReciCommonUI/wiki/Home-ko) · [Getting Started](https://github.com/shjh3117/ReciCommonUI/wiki/Getting-Started-ko) · [Feature Specification](https://github.com/shjh3117/ReciCommonUI/wiki/Feature-Specification-ko).
+- **[위키](https://github.com/shjh3117/ReciCommonUI/wiki/Home#한국어)**: [Home](https://github.com/shjh3117/ReciCommonUI/wiki/Home#한국어) · [Getting Started](https://github.com/shjh3117/ReciCommonUI/wiki/Getting-Started#한국어) · [Feature Specification](https://github.com/shjh3117/ReciCommonUI/wiki/Feature-Specification#한국어).
 - **[가이드](Docs/Guide.ko.md)**: 빈 C++ 프로젝트에서 시작해 Unreal Editor에서 menu screen을 단계별로 만듭니다.
 - **[CHANGELOG.md](CHANGELOG.md)**: 버전별 변경 이력.
 
