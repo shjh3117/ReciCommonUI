@@ -13,10 +13,28 @@ Unreal Engine의 기본 CommonUI와 Enhanced Input 위에 바로 얹어 쓸 수 
 
 ## Main Features
 
-- <span class="reci-tip" tabindex="0">Input Coordinator &amp; Contracts <span class="reci-tip-icon">&lt;/&gt;</span><span class="reci-tip-popup">FReciInputFocusCoordinator<br>IReciInputFocusTarget · IReciScreenInput<br>IsKeyTakenBefore · SetEventTimeResolver</span></span>: 프로세스 전역 온디맨드 전처리기 하나로 팝업 · 스크린 키 캡처 · 스크린 액션 · 포커스된 컨트롤의 입력 목적지를 결정하고, 키 힌트에 선점 키 정보를 제공합니다.
-- <span class="reci-tip" tabindex="0">LocalPlayer Subsystems &amp; Settings <span class="reci-tip-icon">&lt;/&gt;</span><span class="reci-tip-popup">UReciEnhancedInputNavigationSubsystem<br>UReciMotionSubsystem · UReciUIInputData<br>UReciCommonUISettings · FReciFloatMotion · FReciInertiaMotion</span></span>: 플레이어별 Enhanced Input 매핑을 Slate 내비게이션과 스틱 주축 제한에 반영하고, 프레임 독립 보간·관성과 플레이어별 모션 스케일을 관리합니다.
-- <span class="reci-tip" tabindex="0">Core CommonUI Widget Extensions <span class="reci-tip-icon">&lt;/&gt;</span><span class="reci-tip-popup">UReciActivatableWidget · UReciList<br>UReciVerticalBox · UReciHorizontalBox · UReciTileBox<br>UReciScrollBox · UReciFocusStyleButtonBase<br>UReciMappedKeyText · UReciDropdownBase · UReciTextBlock</span></span>: CommonUI 위젯을 직접 확장해 장치 전환 시 무오버라이드 포커스 유지, 엔트리 내부 컨트롤까지 포커스되는 리스트, 동적 키 힌트, 팝업 레이어 드롭다운을 제공합니다.
-- <span class="reci-tip" tabindex="0">Extended Presentation Widgets <span class="reci-tip-icon">&lt;/&gt;</span><span class="reci-tip-popup">UReciCarouselScrollBox · UReciAdvancedList<br>UReciTwoLevelListBase · UReciTwoLevelItemBase<br>IReciTwoLevelEntry · IReciListEntryEmphasis</span></span>: Core Public API와 확장 포인트만으로 구현된 루핑 캐러셀, 이중 프레젠테이션 리스트, 직교 2단계 리스트를 제공합니다.
+### Input Coordinator & Contracts <span class="reci-code-tip" tabindex="0" aria-label="C++ classes" data-code="FReciInputFocusCoordinator&#10;IReciInputFocusTarget · IReciScreenInput&#10;IsKeyTakenBefore · SetEventTimeResolver"></span>
+
+- 프로세스 전역 온디맨드 전처리기 하나로 입력을 조율합니다.
+- 팝업 → 스크린 키 캡처 → 스크린 액션 → 포커스 컨트롤 순으로 단일 목적지를 결정합니다.
+- 키 힌트가 앞선 핸들러의 선점 키를 제외할 수 있도록 라우팅 상태를 제공합니다.
+
+### LocalPlayer Subsystems & Settings <span class="reci-code-tip" tabindex="0" aria-label="C++ classes" data-code="UReciEnhancedInputNavigationSubsystem&#10;UReciMotionSubsystem · UReciUIInputData&#10;UReciCommonUISettings · FReciFloatMotion · FReciInertiaMotion"></span>
+
+- 플레이어별 Enhanced Input 매핑을 Slate 내비게이션에 반영합니다.
+- 아날로그 스틱 주축 제한(`Stick Dominant Axis`)과 `Tab Navigation`을 지원합니다.
+- 프레임 독립 보간·관성과 플레이어별 `Motion Scale`을 관리합니다.
+
+### Core CommonUI Widget Extensions <span class="reci-code-tip" tabindex="0" aria-label="C++ classes" data-code="UReciActivatableWidget · UReciList&#10;UReciVerticalBox · UReciHorizontalBox · UReciTileBox&#10;UReciScrollBox · UReciFocusStyleButtonBase&#10;UReciMappedKeyText · UReciDropdownBase · UReciTextBlock"></span>
+
+- 입력 장치가 바뀌어도 화면 안의 유효한 포커스를 오버라이드 없이 유지합니다.
+- 엔트리 내부 컨트롤까지 포커스가 닿는 Persistent 리스트와 레이아웃 호스트를 제공합니다.
+- 동적 키 힌트, 포커스 스타일 버튼, 최상위 팝업 레이어 드롭다운을 제공합니다.
+
+### Extended Presentation Widgets <span class="reci-code-tip" tabindex="0" aria-label="C++ classes" data-code="UReciCarouselScrollBox · UReciAdvancedList&#10;UReciTwoLevelListBase · UReciTwoLevelItemBase&#10;IReciTwoLevelEntry · IReciListEntryEmphasis"></span>
+
+- Core Public API와 확장 포인트만으로 구현된 프레젠테이션 위젯 모듈입니다.
+- 루핑 캐러셀, 이중 프레젠테이션 리스트, 직교 2단계 리스트를 제공합니다.
 
 ---
 
