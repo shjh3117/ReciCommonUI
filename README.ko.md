@@ -47,16 +47,6 @@ flowchart TB
 - Core Reci Public API와 확장 포인트만으로 구현된 프레젠테이션 위젯 모듈입니다.
 - Reci Carousel Scroll Box, Reci Advanced List, Reci Two Level List Base를 제공합니다.
 
-## 모듈
-
-widget은 runtime module 두 개에 있습니다.
-
-- **ReciCommonUI**(core): Reci Activatable Widget, Reci List와 layout host Reci Vertical Box, Reci Horizontal Box,
-  Reci Tile Box, Reci Scroll Box, Reci Focus Style Button Base, Reci Mapped Key Text, Reci Text Block, Reci Dropdown
-  Base와 Reci Dropdown Popup, 그리고 Reci UI Input Data class.
-- **ReciCommonUIWidgets**(선택): Reci Carousel Scroll Box(looping carousel), Reci Advanced List, Reci Two Level
-  List Base. 이 widget들은 core의 public API만 씁니다.
-
 ## 요구 사항
 
 - Unreal Engine 5.8.
@@ -104,11 +94,8 @@ Project Settings > Plugins > Reci Common UI에는 선택 설정 Navigation(Tab N
 
 ## 문서
 
-- **[GitHub 위키](https://github.com/shjh3117/ReciCommonUI/wiki)**: [Home](https://github.com/shjh3117/ReciCommonUI/wiki) · [Getting Started](https://github.com/shjh3117/ReciCommonUI/wiki/Getting-Started) · [Feature Specification](https://github.com/shjh3117/ReciCommonUI/wiki/Feature-Specification).
+- **[위키](https://github.com/shjh3117/ReciCommonUI/wiki)**: [Home](https://github.com/shjh3117/ReciCommonUI/wiki) · [Getting Started](https://github.com/shjh3117/ReciCommonUI/wiki/Getting-Started) · [Feature Specification](https://github.com/shjh3117/ReciCommonUI/wiki/Feature-Specification).
 - **[가이드](Docs/Guide.ko.md)**: 빈 C++ 프로젝트에서 시작해 Unreal Editor에서 menu screen을 단계별로 만듭니다.
-- **[SPEC.ko.md](Docs/SPEC.ko.md)**: 플러그인이 제공하는 클래스·속성·이벤트와 UI 조립 레시피(사람·AI 에이전트 공용).
-- **[DESIGN.md](Docs/DESIGN.md)**: 설계 원칙·화면 구조·입력 라우팅·컨트롤 동작 규칙.
-- **[Operations.md](Docs/Operations.md)**: 빌드, 102개 자동화 테스트, PIE 수동 QA, 트러블슈팅.
 - **[CHANGELOG.md](CHANGELOG.md)**: 버전별 변경 이력.
 
 ## License

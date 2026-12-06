@@ -47,16 +47,6 @@ This repository contains the plugin (`Plugins/ReciCommonUI`) and a demo project.
 - A presentation widget module implemented only with the Core Reci public API and extension points.
 - Provides Reci Carousel Scroll Box, Reci Advanced List, and Reci Two Level List Base.
 
-## Modules
-
-Widgets, in two runtime modules:
-
-- **ReciCommonUI** (core): Reci Activatable Widget, Reci List with the Reci Vertical Box, Reci Horizontal Box and
-  Reci Tile Box layout hosts, Reci Scroll Box, Reci Focus Style Button Base, Reci Mapped Key Text, Reci Text Block,
-  Reci Dropdown Base and Reci Dropdown Popup, and the Reci UI Input Data class.
-- **ReciCommonUIWidgets** (optional): Reci Carousel Scroll Box (looping carousel), Reci Advanced List and Reci Two
-  Level List Base. These widgets use only the core's public API.
-
 ## Requirements
 
 - Unreal Engine 5.8.
@@ -106,11 +96,8 @@ game start in `/ReciCommonUI/Demo/DemoMap`; press Play. The demo assets are in `
 
 ## Docs
 
-- **[GitHub Wiki](https://github.com/shjh3117/ReciCommonUI/wiki)**: [Home](https://github.com/shjh3117/ReciCommonUI/wiki) · [Getting Started](https://github.com/shjh3117/ReciCommonUI/wiki/Getting-Started) · [Feature Specification](https://github.com/shjh3117/ReciCommonUI/wiki/Feature-Specification) (Korean).
+- **[Wiki](https://github.com/shjh3117/ReciCommonUI/wiki)**: [Home](https://github.com/shjh3117/ReciCommonUI/wiki) · [Getting Started](https://github.com/shjh3117/ReciCommonUI/wiki/Getting-Started) · [Feature Specification](https://github.com/shjh3117/ReciCommonUI/wiki/Feature-Specification) (Korean).
 - **[Guide](Docs/Guide.md)**: build a menu screen step by step in the Unreal Editor from an empty C++ project.
-- **[SPEC.md](Docs/SPEC.md)**: what the plugin provides under the editor's names, and how to assemble UI with it (for people and AI agents).
-- **[DESIGN.md](Docs/DESIGN.md)** *(Korean)*: design principles, architecture, input routing, and control behavior rules.
-- **[Operations.md](Docs/Operations.md)** *(Korean)*: build, 102 automated tests, PIE manual QA, and troubleshooting.
 - **[CHANGELOG.md](CHANGELOG.md)**: version history.
 
 ## License
