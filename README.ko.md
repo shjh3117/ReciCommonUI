@@ -5,41 +5,47 @@
 ![데모의 Lists page: −와 + button이 있는 entry, outline으로 표시된 focus된 entry, 키보드 key hint](Docs/Images/demo.png)
 
 Reci Common UI는 CommonUI를 기반으로 입력을 통합하고 게임 메뉴 제작 구조를 제시하는 Unreal Engine 플러그인입니다.
-그 중심은 화면 안의 입력을 받을 곳을 다시 정하는 입력 레이어입니다.
 
-- **입력 레이어**: CommonUI에서 화면 안의 입력은 focus된 widget 하나로만 갑니다. Reci는 그 앞에 입력 레이어를 두어
-  Screen이 입력을 받을 곳을 다시 정할 수 있게 합니다. focus가 다른 곳에 있어도 list를 움직이는 key, key를 누른
-  순간에 처리해야 하는 입력, key 설정 화면의 key capture가 이 레이어로 동작합니다
-  ([SPEC.ko.md](Docs/SPEC.ko.md#screen-key-stock-routing으로-안-될-때만)).
-- **입력 통합**: 키보드, 게임패드, 마우스, 터치가 같은 hover, focus, selection, confirmation 규칙으로 동작합니다.
-  navigation은 Enhanced Input mapping을 따르고, key hint는 지금 쓰는 장치의 key를 보여 줍니다.
-- **Composer → Screen 구조**: map마다 Composer 하나가 Stack과 UI input mapping을 맡고, Screen은 자기 화면의 표시,
-  입력, 초기 focus만 맡습니다. 참조는 아래로만 향하고, 위로는 dispatcher로 요청합니다. 데모가 이 구조로 만들어져
-  있습니다([SPEC.ko.md](Docs/SPEC.ko.md#구조)).
-- **focus를 받는 list entry**: CommonUI의 ListView 기반 list는 entry widget을 재활용하므로 entry 안의 버튼, slider,
-  dropdown이 focus를 받지 못합니다. Reci list는 item마다 살아 있는 widget을 두어 entry 안의 control도 focus를 받게 하고, list를 다시 채워도
-  focus를 잃지 않습니다.
-- **데모 스타일**: text, border, button style과 widget이 데모에 들어 있어 시작점으로 쓸 수 있습니다. 테마(색, 간격
-  등)는 Material 3을 따랐습니다.
+CommonUI의 기본 입력 경로는 포커스보다 앞서는 화면 단위 키 처리를 제공하지 않고, UI 방향 이동에 Enhanced Input 매핑을 반영하지 못합니다. Reci Common UI는 기본 경로 앞단에 **입력 조정 레이어**를 두어 이를 보완하고, 그 위에서 동작하는 컴포넌트를 제공합니다.
 
 ```mermaid
-flowchart LR
-  Devices["키보드 · 게임패드<br/>마우스 · 터치"] --> EI["Enhanced Input"]
-  EI -->|action| Reci
-  CommonUI["CommonUI"] -->|기반| Reci
-  subgraph Reci["Reci Common UI"]
-    direction TB
-    Hints["Key hint"]
-    Lists["focus를 받는 list entry"]
-    Input["입력 통합"]
-    Layer["입력 레이어"]
-  end
-  Reci --> Menus["게임 메뉴"]
+%%{init: {'theme': 'neutral', 'flowchart': {'useMaxWidth': false}}}%%
+flowchart TB
+    Key["Key input"]
+    Widgets["Reci widgets<br/>Dropdown · Screen<br/>List · Key hint"]
+    Layer["<b>Input Coordination Layer</b><br/>InputFocusCoordinator<br/><br/>Screen-level keys<br/>before focus<br/>UI navigation<br/>via Enhanced Input"]
+    Handled["Handled by Reci"]
+    Stock["Default input path<br/>CommonUI · Slate"]
+
+    Key -->|input| Layer
+    Widgets -.->|register| Layer
+    Layer -->|handled| Handled
+    Layer -->|not handled| Stock
+    style Layer stroke-width:2px
 ```
 
-split-screen이나 modular UI가 필요하면 Composer를 Lyra Starter Game의 Primary Game Layout처럼 확장하면 됩니다.
+추가적으로, Reci Common UI 위에 최소한의 프로젝트 설정으로 얹어 쓸 수 있는 프로덕션 컴포넌트와 메뉴 설계 구조를 함께 제공하며, 게임 고유의 비주얼과 스타일은 Widget Blueprint에서 자유롭게 커스터마이징할 수 있습니다.
 
 이 저장소에는 플러그인(`Plugins/ReciCommonUI`)과 데모 프로젝트가 함께 들어 있습니다.
+
+## Main Features
+
+### InputFocusCoordinator
+
+- 프로세스 전역 온디맨드 입력 전처리기 하나로 입력을 조정합니다.
+- 팝업 → 스크린 키 캡처 → 스크린 액션 → 포커스 컨트롤 순으로 단일 목적지를 결정합니다.
+- 플레이어별 Enhanced Input 매핑을 Slate 내비게이션에 반영하고, 선점된 키를 힌트에서 제외합니다.
+
+### Core Reci Widget
+
+- 입력 장치가 바뀌어도 화면 안의 유효한 포커스를 오버라이드 없이 유지합니다.
+- 엔트리 내부 컨트롤까지 포커스가 닿는 Persistent 리스트와 프레임 독립 스크롤을 제공합니다.
+- 동적 키 힌트, 포커스 스타일 버튼, 최상위 팝업 레이어 드롭다운을 제공합니다.
+
+### Presentation Reci Widget
+
+- Core Reci Public API와 확장 포인트만으로 구현된 프레젠테이션 위젯 모듈입니다.
+- Reci Carousel Scroll Box, Reci Advanced List, Reci Two Level List Base를 제공합니다.
 
 ## 모듈
 
@@ -98,7 +104,7 @@ Project Settings > Plugins > Reci Common UI에는 선택 설정 Navigation(Tab N
 
 ## 문서
 
-- **[공식 문서 사이트 (VitePress)](https://shjh3117.github.io/ReciCommonUI/)**: Getting Started · Core Concepts · Components Overview · Reference (사이드바·검색·다크모드 지원).
+- **[GitHub 위키](https://github.com/shjh3117/ReciCommonUI/wiki)**: [Home](https://github.com/shjh3117/ReciCommonUI/wiki) · [Getting Started](https://github.com/shjh3117/ReciCommonUI/wiki/Getting-Started) · [Feature Specification](https://github.com/shjh3117/ReciCommonUI/wiki/Feature-Specification).
 - **[가이드](Docs/Guide.ko.md)**: 빈 C++ 프로젝트에서 시작해 Unreal Editor에서 menu screen을 단계별로 만듭니다.
 - **[SPEC.ko.md](Docs/SPEC.ko.md)**: 플러그인이 제공하는 클래스·속성·이벤트와 UI 조립 레시피(사람·AI 에이전트 공용).
 - **[DESIGN.md](Docs/DESIGN.md)**: 설계 원칙·화면 구조·입력 라우팅·컨트롤 동작 규칙.

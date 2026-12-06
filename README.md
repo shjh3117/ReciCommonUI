@@ -5,40 +5,47 @@ English · [한국어](README.ko.md)
 ![The demo's Lists page: entries with − and + buttons, the focused entry outlined, and key hints for the keyboard](Docs/Images/demo.png)
 
 Reci Common UI is an Unreal Engine plugin built on CommonUI that unifies input and sets out a structure for building game menus.
-At its centre is an input layer that decides again where the input inside a screen goes.
 
-- **Input layer**: in CommonUI, input inside a screen goes only to the one focused widget. Reci puts an input layer in
-  front of it so that a Screen can decide again where that input goes. Keys that drive a list while focus is elsewhere,
-  input handled at the moment a key goes down, and key capture in a key-binding screen all work through this layer
-  ([SPEC.md](Docs/SPEC.md#screen-keys-only-when-stock-routing-cannot-do-it)).
-- **Unified input**: keyboard, gamepad, mouse and touch follow the same hover, focus, selection and confirmation
-  rules. Navigation follows Enhanced Input mappings, and key hints show the keys of the device in use.
-- **Composer → Screen structure**: one Composer per map owns the Stack and the UI input mapping; each Screen owns only
-  its own display, input and initial focus. References point down only, and requests go up through dispatchers. The
-  demo is built this way ([SPEC.md](Docs/SPEC.md#structure)).
-- **Focusable list entries**: CommonUI's ListView-based lists recycle entry widgets, so buttons, sliders and dropdowns inside
-  an entry cannot take focus. Reci lists keep a live widget for every item, and keep focus when the list is refilled.
-- **Demo styles**: text, border and button styles and widgets come with the demo as a starting point. Their theme,
-  colours and spacing included, follows Material 3.
+CommonUI's default input path offers no screen-level key handling ahead of focus, and cannot reflect Enhanced Input mappings in UI directional navigation. Reci Common UI puts an **input coordination layer** in front of the default path to fill these gaps, and provides components that run on top of it.
 
 ```mermaid
-flowchart LR
-  Devices["Keyboard · Gamepad<br/>Mouse · Touch"] --> EI["Enhanced Input"]
-  EI -->|actions| Reci
-  CommonUI["CommonUI"] -->|built on| Reci
-  subgraph Reci["Reci Common UI"]
-    direction TB
-    Hints["Key hints"]
-    Lists["Focusable list entries"]
-    Input["Unified input"]
-    Layer["Input layer"]
-  end
-  Reci --> Menus["Your menus"]
+%%{init: {'theme': 'neutral', 'flowchart': {'useMaxWidth': false}}}%%
+flowchart TB
+    Key["Key input"]
+    Widgets["Reci widgets<br/>Dropdown · Screen<br/>List · Key hint"]
+    Layer["<b>Input Coordination Layer</b><br/>InputFocusCoordinator<br/><br/>Screen-level keys<br/>before focus<br/>UI navigation<br/>via Enhanced Input"]
+    Handled["Handled by Reci"]
+    Stock["Default input path<br/>CommonUI · Slate"]
+
+    Key -->|input| Layer
+    Widgets -.->|register| Layer
+    Layer -->|handled| Handled
+    Layer -->|not handled| Stock
+    style Layer stroke-width:2px
 ```
 
-For split-screen or modular UI, extend the Composer the way Lyra Starter Game's Primary Game Layout does.
+In addition, it provides production components and a menu design structure that you can put on top of Reci Common UI with minimal project setup, while the visuals and styles unique to your game stay freely customizable in Widget Blueprints.
 
 This repository contains the plugin (`Plugins/ReciCommonUI`) and a demo project.
+
+## Main Features
+
+### InputFocusCoordinator
+
+- Coordinates input with a single process-wide, on-demand input preprocessor.
+- Decides a single destination in this order: popup, screen key capture, screen action, focused control.
+- Reflects each player's Enhanced Input mappings in Slate navigation, and leaves keys that are already taken out of key hints.
+
+### Core Reci Widget
+
+- Keeps a valid focus inside the screen when the input device changes, with no override.
+- Provides persistent lists whose focus reaches the controls inside an entry, and frame-rate-independent scrolling.
+- Provides dynamic key hints, focus-style buttons, and dropdowns on the topmost popup layer.
+
+### Presentation Reci Widget
+
+- A presentation widget module implemented only with the Core Reci public API and extension points.
+- Provides Reci Carousel Scroll Box, Reci Advanced List, and Reci Two Level List Base.
 
 ## Modules
 
@@ -99,7 +106,7 @@ game start in `/ReciCommonUI/Demo/DemoMap`; press Play. The demo assets are in `
 
 ## Docs
 
-- **[Documentation Site (VitePress)](https://shjh3117.github.io/ReciCommonUI/)**: Getting Started, Core Concepts, Components Overview, and Reference with sidebar navigation and search.
+- **[GitHub Wiki](https://github.com/shjh3117/ReciCommonUI/wiki)**: [Home](https://github.com/shjh3117/ReciCommonUI/wiki) · [Getting Started](https://github.com/shjh3117/ReciCommonUI/wiki/Getting-Started) · [Feature Specification](https://github.com/shjh3117/ReciCommonUI/wiki/Feature-Specification) (Korean).
 - **[Guide](Docs/Guide.md)**: build a menu screen step by step in the Unreal Editor from an empty C++ project.
 - **[SPEC.md](Docs/SPEC.md)**: what the plugin provides under the editor's names, and how to assemble UI with it (for people and AI agents).
 - **[DESIGN.md](Docs/DESIGN.md)** *(Korean)*: design principles, architecture, input routing, and control behavior rules.
