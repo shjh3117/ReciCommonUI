@@ -10,12 +10,12 @@ At its centre is an input layer that decides again where the input inside a scre
 - **Input layer**: in CommonUI, input inside a screen goes only to the one focused widget. Reci puts an input layer in
   front of it so that a Screen can decide again where that input goes. Keys that drive a list while focus is elsewhere,
   input handled at the moment a key goes down, and key capture in a key-binding screen all work through this layer
-  ([SPEC.md](Docs/Reference/SPEC.md#screen-keys-only-when-stock-routing-cannot-do-it)).
+  ([SPEC.md](Docs/SPEC.md#screen-keys-only-when-stock-routing-cannot-do-it)).
 - **Unified input**: keyboard, gamepad, mouse and touch follow the same hover, focus, selection and confirmation
   rules. Navigation follows Enhanced Input mappings, and key hints show the keys of the device in use.
 - **Composer → Screen structure**: one Composer per map owns the Stack and the UI input mapping; each Screen owns only
   its own display, input and initial focus. References point down only, and requests go up through dispatchers. The
-  demo is built this way ([SPEC.md](Docs/Reference/SPEC.md#structure)).
+  demo is built this way ([SPEC.md](Docs/SPEC.md#structure)).
 - **Focusable list entries**: CommonUI's ListView-based lists recycle entry widgets, so buttons, sliders and dropdowns inside
   an entry cannot take focus. Reci lists keep a live widget for every item, and keep focus when the list is refilled.
 - **Demo styles**: text, border and button styles and widgets come with the demo as a starting point. Their theme,
@@ -79,7 +79,7 @@ the modules.
 - A C++ module that uses the widgets depends on `ReciCommonUIWidgets`. Blueprints need nothing.
 
 Project Settings > Plugins > Reci Common UI holds the optional Navigation (Tab Navigation, Stick Dominant Axis) and Motion
-settings. [DESIGN.md](Docs/Architecture/DESIGN.md) (reference) explains each setting.
+settings. [DESIGN.md](Docs/DESIGN.md) (reference) explains each setting.
 
 ## Demo
 
@@ -99,13 +99,10 @@ game start in `/ReciCommonUI/Demo/DemoMap`; press Play. The demo assets are in `
 
 ## Docs
 
-All documentation lives under [Docs/](Docs/README.md), organized by Diátaxis (Tutorials, Reference, Architecture, Operations):
-
-- **[Docs Hub](Docs/README.md)**: complete documentation map and recommended reading paths.
-- **[Guide](Docs/Guide.md)** *(Tutorial)*: build a menu screen step by step in the Unreal Editor from an empty C++ project.
-- **[SPEC.md](Docs/Reference/SPEC.md)** *(Reference)*: what the plugin provides under the editor's names, and how to assemble UI with it (for people and AI agents).
-- **[DESIGN.md](Docs/Architecture/DESIGN.md)** *(Architecture, Korean)*: design rules, ownership, and architecture hub ([Input Routing](Docs/Architecture/InputRouting.md) · [Controls](Docs/Architecture/Controls.md) · [Extending](Docs/Architecture/Extending.md)).
-- **[Testing](Docs/Operations/Testing.md) · [Troubleshooting](Docs/Operations/Troubleshooting.md)** *(Operations, Korean)*: build & 102 automated tests, manual QA matrix, diagnostics and migration.
+- **[Guide](Docs/Guide.md)**: build a menu screen step by step in the Unreal Editor from an empty C++ project.
+- **[SPEC.md](Docs/SPEC.md)**: what the plugin provides under the editor's names, and how to assemble UI with it (for people and AI agents).
+- **[DESIGN.md](Docs/DESIGN.md)** *(Korean)*: design principles, architecture, input routing, and control behavior rules.
+- **[Operations.md](Docs/Operations.md)** *(Korean)*: build, 102 automated tests, PIE manual QA, and troubleshooting.
 - **[CHANGELOG.md](CHANGELOG.md)**: version history.
 
 ## License

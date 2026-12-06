@@ -13,7 +13,7 @@ List를 보입니다.
 - key hint는 지금 쓰는 장치의 key를 보이고, 터치에서는 숨습니다.
 - 키보드, 게임패드, 마우스, 터치가 모두 동작합니다.
 
-자산은 [DESIGN.md의 화면 구조](Architecture/DESIGN.md#화면-구조)를 따릅니다. Composer → Screen → 공용
+자산은 [DESIGN.md의 화면 구조](DESIGN.md#화면-구조)를 따릅니다. Composer → Screen → 공용
 widget·data → Reci Common UI이고, 참조는 위에서 아래로만 향합니다.
 
 | Layer | 만드는 것 |
