@@ -96,7 +96,7 @@ game start in `/ReciCommonUI/Demo/DemoMap`; press Play. The demo assets are in `
 
 ## Docs
 
-- **[Wiki](https://github.com/shjh3117/ReciCommonUI/wiki)**: [Home](https://github.com/shjh3117/ReciCommonUI/wiki) · [Getting Started](https://github.com/shjh3117/ReciCommonUI/wiki/Getting-Started) · [Feature Specification](https://github.com/shjh3117/ReciCommonUI/wiki/Feature-Specification) (Korean).
+- **[Wiki](https://github.com/shjh3117/ReciCommonUI/wiki)**: [Home](https://github.com/shjh3117/ReciCommonUI/wiki) · [Getting Started](https://github.com/shjh3117/ReciCommonUI/wiki/Getting-Started) · [Feature Specification](https://github.com/shjh3117/ReciCommonUI/wiki/Feature-Specification).
 - **[Guide](Docs/Guide.md)**: build a menu screen step by step in the Unreal Editor from an empty C++ project.
 - **[CHANGELOG.md](CHANGELOG.md)**: version history.
 
