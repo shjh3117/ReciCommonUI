@@ -13,16 +13,12 @@ Unreal Engine의 기본 CommonUI와 Enhanced Input 위에 바로 얹어 쓸 수 
 
 ## Main Features
 
-| Module / Folder | Description |
+| Core Unit (OOP) | Description |
 | --- | --- |
-| **`ReciCommonUI / Interaction`** | 온디맨드 입력 전처리기(`FReciInputFocusCoordinator`)가 팝업 · 스크린 입력 · 포커스된 Reci 컨트롤 순으로 입력 목적지를 결정하고, 힌트용 선점 키를 계산합니다. |
-| **`ReciCommonUI / Input`** | 포커스 위치와 무관한 스크린 액션, Raw 키 캡처, 도달 가능성 검사(`IReciScreenInput`)를 제공합니다. |
-| **`ReciCommonUI / Navigation`** | 플레이어별 Enhanced Input 매핑을 Slate 내비게이션에 적용하고, `Stick Dominant Axis`와 `Tab Navigation`을 지원합니다. |
-| **`ReciCommonUI / Focus`** | 현재 Slate 포커스를 `UWidget`으로 역탐색(`ReciFocusUtils`)해 장치 전환 시 포커스 유지를 지원합니다. |
-| **`ReciCommonUI / Motion`** | 프레임 레이트 독립 스크롤·관성 보간(`ReciMotion`)과 플레이어별 `Motion Scale` 서브시스템을 제공합니다. |
-| **`ReciCommonUI / Settings`** | 프로젝트 전역 설정(`UReciCommonUISettings`)과 내비게이션용 입력 데이터(`UReciUIInputData`)를 정의합니다. |
-| **`ReciCommonUI / Widgets`** | `ReciActivatableWidget`, `ReciList` · 레이아웃 호스트 3종, `ReciScrollBox`, `ReciFocusStyleButtonBase`, `ReciMappedKeyText`, `ReciTextBlock`, `ReciDropdown`을 제공합니다. |
-| **`ReciCommonUIWidgets`** | Core Public API만 사용해 구현된 `ReciCarouselScrollBox`, `ReciAdvancedList`, `ReciTwoLevelListBase`를 제공합니다. |
+| **Input Coordinator & Contracts**<br>`FReciInputFocusCoordinator` · `IReciInputFocusTarget` · `IReciScreenInput` | 프로세스 전역 온디맨드 전처리기 하나로 팝업 · 스크린 키 캡처 · 스크린 액션 · 포커스된 컨트롤(`IReciInputFocusTarget`)의 입력 목적지를 결정하고, 키 힌트에 선점 키 정보(`IsKeyTakenBefore`)를 제공합니다. |
+| **LocalPlayer Subsystems & Settings**<br>`UReciEnhancedInputNavigationSubsystem` · `UReciMotionSubsystem` · `UReciUIInputData` · `UReciCommonUISettings` | 플레이어별 Enhanced Input 매핑을 Slate `FNavigationConfig`(`Stick Dominant Axis`, `Tab Navigation`)에 반영하고, 프레임 독립 보간·관성(`FReciFloatMotion`, `FReciInertiaMotion`)과 플레이어별 `MotionScale`을 관리합니다. |
+| **Core CommonUI Widget Extensions**<br>`UReciActivatableWidget` · `UReciList` · `UReciListLayoutBoxBase` · `UReciScrollBox` · `UReciFocusStyleButtonBase` · `UReciMappedKeyText` · `UReciDropdownBase` · `UReciTextBlock` | CommonUI 위젯을 직접 확장해 장치 전환 시 무오버라이드 포커스 유지, 엔트리 내부 컨트롤까지 포커스되는 Persistent 리스트, 동적 키 힌트, 팝업 레이어 드롭다운을 제공합니다. |
+| **Extended Presentation Widgets**<br>`UReciCarouselScrollBox` · `UReciAdvancedList` · `UReciTwoLevelListBase` | Core Public API와 확장 포인트(`IReciListEntryEmphasis`, `IReciInputFocusTarget`)만으로 구현된 루핑 캐러셀, 이중 프레젠테이션 리스트, 직교 2단계 리스트를 제공합니다. |
 
 ---
 
